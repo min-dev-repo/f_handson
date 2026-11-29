@@ -1,0 +1,28 @@
+# .factory/review.yaml
+# PR 자동 코드 리뷰 설정 및 게이트 기준
+
+# 리뷰 깊이: deep (기본값, 높은 추론 품질) 또는 shallow (빠른 속도/비용 최적화)
+review_depth: deep
+
+# 이전 리뷰 이후 새로 변경된 커밋 diff만 집중적으로 재분석
+review_incremental: true
+
+# PR 상단에 요약 리포트 코멘트 생성
+review_summary: comment
+
+# P1(중대 결함) 이상의 이슈 발견 시 GitHub Check Run을 실패(Fail) 처리하여 머지 차단
+fail_on_severity: P1
+
+# 동일 PR에 대해 최대 5회까지만 자동 리뷰 실행 (무한 루프 방지)
+review_max_auto_runs: 5
+
+# 코드 리뷰 외에 STRIDE, OWASP 기반 전용 보안 분석 활성화 여부
+auto_review:
+  security: true
+
+# 코드 리뷰 대상에서 제외할 경로 패턴
+review_ignore_paths:
+  - "**/*.lock"
+  - "**/pnpm-lock.yaml"
+  - "dist/**"
+  - "build/**"
